@@ -13,7 +13,7 @@ int main() {
     string datafile;
 
     cout << "Lab 13 Intro to Text Files!\n";
-    cout << "input file: ";
+    cout << "input file: "; 
     getline(cin, datafile);
 
     bool status = readFromFile(datafile);
