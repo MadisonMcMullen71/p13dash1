@@ -2,7 +2,7 @@
 #include <iostream>
 #include <string>
 #include <fstream>
-#include <cctype>
+//#include <cctype>
 using namespace std;
 
 //prototypes
@@ -17,9 +17,6 @@ int main() {
     getline(cin, datafile);
 
     bool status = readFromFile(datafile);
-
- 
-
     pressEnterToContinue();
 
     return 0;
@@ -40,6 +37,7 @@ bool readFromFile(string filename) {
     int totalwords = 0;
     int characters = 0;
     bool inWord = false;
+    bool hasLetter = false;
 
     inFile.open(filename);
 
@@ -50,22 +48,42 @@ bool readFromFile(string filename) {
 
     //read each character in the file
     while (inFile.get(ch)) {
+        if (ch == ' ' || ch == '\n' || ch == '\t' || ch == '\r') {
 
-        //check for whitespace
-        if (isspace(static_cast<unsigned char>(ch))) {
+            if (inWord && hasLetter) {
+                totalwords++;
+            }
+
             inWord = false;
+            hasLetter = false;
         }
         else {
-            characters++;
+            inWord = true;
 
-            //count a new word
-            if (inWord == false) {
-                totalwords++;
-                inWord = true;
+            if ((ch >= 'A' && ch <= 'Z') ||
+                (ch >= 'a' && ch <= 'z')) {
+
+                characters++;
+                hasLetter = true;
             }
         }
-    }
+        //check for whitespace
+       // if (isspace(static_cast<unsigned char>(ch))) {
+       //     inWord = false;
+       // }
+       // else {
+       //     characters++;
 
+            //count a new word
+       //     if (inWord == false) {
+       //         totalwords++;
+       //         inWord = true;
+       //     }
+       // }
+    }
+    if (inWord && hasLetter) {
+        totalwords++;
+    }
     //display results
     cout << "Words: " << totalwords << endl;
     cout << "Characters: " << characters << endl;
